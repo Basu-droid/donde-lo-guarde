@@ -16,7 +16,7 @@ button:disabled{opacity:.55}
 .peligro{color:var(--peligro);border-color:var(--peligro)}
 .boton-barra{background:transparent;color:#fff;border-color:#ffffff80}
 :focus-visible{outline:3px solid var(--etiqueta);outline-offset:2px}
-input:not([type=file]),textarea{display:block;width:100%;min-height:48px;padding:11px 12px;border:1px solid var(--linea);border-radius:10px;background:var(--papel)}
+input:not([type=file]),textarea{display:block;width:100%;min-height:48px;padding:11px 12px;border:1px solid var(--linea);border-radius:10px;background:var(--papel);color:var(--tinta)}
 input::placeholder{color:var(--suave);opacity:1}
 textarea{resize:vertical}
 .contador{margin:0 0 10px;color:var(--suave);font-size:.9rem}
