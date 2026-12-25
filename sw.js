@@ -1,6 +1,6 @@
 'use strict';
 // Si cambias algún archivo de la app, sube este número para que el móvil se actualice.
-const VERSION = 1;
+const VERSION = 2;
 const PREFIJO = 'donde-lo-guarde-v';
 const CACHE = PREFIJO + VERSION;
 const ARCHIVOS = ['./', 'estilos.css', 'app.js', 'manifest.webmanifest',
