@@ -1,0 +1,23 @@
+¿DÓNDE LO GUARDÉ?
+
+ALOJARLA
+La app necesita una dirección HTTPS. No funciona abriendo index.html
+directamente desde el móvil. Sirve cualquier alojamiento de páginas estáticas.
+1. Descomprime el ZIP y sube todos los archivos juntos, sin carpetas.
+   index.html debe quedar en la raíz (o en la subcarpeta que elijas).
+2. Abre la dirección en Chrome para Android.
+3. Pulsa Copias > Instalar la app, o menú de Chrome > Instalar aplicación.
+4. Ábrela una vez con conexión. Después funciona sin internet.
+
+CAMBIAR DE ALOJAMIENTO
+Los datos están ligados a la dirección. Antes de cambiar: exporta en la app
+antigua, abre la nueva, importa la copia, comprueba que está todo y solo
+entonces desinstala la antigua.
+
+DATOS
+Todo se guarda en el móvil. Se pierde si borras los datos del sitio en Chrome,
+restableces el móvil o lo pierdes: exporta copias y guárdalas también fuera.
+La copia no va cifrada.
+
+MODIFICARLA
+Si cambias algún archivo, sube el número VERSION en sw.js.

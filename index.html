@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; manifest-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#1d4a48">
+<meta name="description" content="Apunta dónde guardas tus cosas. Los datos no salen de tu móvil.">
+<title>¿Dónde lo guardé?</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono-192.png">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header>
+  <div class="barra">
+    <h1>¿Dónde lo guardé?</h1>
+    <button id="btn-copias" class="boton-barra" type="button">Copias</button>
+  </div>
+  <input id="buscar" type="search" placeholder="Busca por nombre, lugar o nota" aria-label="Buscar por nombre, lugar o nota" autocomplete="off" enterkeyhint="search">
+</header>
+
+<main>
+  <section id="aviso" class="aviso" hidden>
+    <p id="aviso-texto"></p>
+    <div class="fila">
+      <button id="aviso-exportar" class="principal" type="button">Exportar ahora</button>
+      <button id="aviso-luego" type="button">Mañana</button>
+    </div>
+  </section>
+  <p id="contador" class="contador" role="status"></p>
+  <ul id="lista"></ul>
+  <p id="vacio" class="vacio" hidden></p>
+</main>
+
+<button id="btn-nuevo" class="nuevo" type="button">+ Añadir objeto</button>
+
+<dialog id="dlg-objeto" class="pantalla" aria-labelledby="titulo-objeto">
+  <form id="form-objeto" novalidate>
+    <h2 id="titulo-objeto">Añadir objeto</h2>
+    <label>Nombre
+      <input id="f-nombre" maxlength="120" autocomplete="off" placeholder="Pasaporte">
+    </label>
+    <label>Lugar
+      <input id="f-lugar" maxlength="200" autocomplete="off" placeholder="Cajón de arriba del escritorio">
+    </label>
+    <label>Nota (opcional)
+      <textarea id="f-nota" rows="3" maxlength="2000"></textarea>
+    </label>
+    <div class="foto">
+      <span>Foto (opcional)</span>
+      <img id="f-vista" alt="Foto del objeto" hidden>
+      <div class="fila">
+        <button id="foto-camara" type="button">Hacer foto</button>
+        <button id="foto-galeria" type="button">Elegir foto</button>
+        <button id="foto-quitar" type="button" hidden>Quitar foto</button>
+      </div>
+      <input id="in-camara" type="file" accept="image/*" capture="environment" hidden>
+      <input id="in-galeria" type="file" accept="image/*" hidden>
+    </div>
+    <p id="f-error" class="error" role="alert" hidden></p>
+    <div class="fila acciones">
+      <button id="btn-guardar" class="principal" type="submit">Guardar</button>
+      <button id="btn-cancelar" type="button">Cancelar</button>
+      <button id="btn-borrar" class="peligro" type="button" hidden>Borrar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-copias" aria-labelledby="titulo-copias">
+  <h2 id="titulo-copias">Copias de seguridad</h2>
+  <p id="ultima"></p>
+  <button id="btn-exportar" class="principal ancho" type="button">Exportar todo</button>
+  <button id="btn-importar" class="ancho" type="button">Importar una copia</button>
+  <input id="in-importar" type="file" hidden>
+  <p class="pista">La copia se guarda en Descargas e incluye las fotos. No va cifrada. Llévala también fuera del móvil por si lo pierdes.</p>
+  <button id="btn-instalar" class="ancho" type="button" hidden>Instalar la app</button>
+  <button class="ancho" type="button" data-cerrar>Cerrar</button>
+</dialog>
+
+<dialog id="dlg-importar" aria-labelledby="titulo-importar">
+  <h2 id="titulo-importar">¿Reemplazar o combinar?</h2>
+  <p id="imp-resumen"></p>
+  <button id="imp-combinar" class="principal ancho" type="button">Combinar</button>
+  <p class="pista">Conserva lo que tienes y añade lo de la copia. Si un objeto está en ambos, se queda la versión más reciente.</p>
+  <button id="imp-reemplazar" class="peligro ancho" type="button">Reemplazar</button>
+  <p class="pista">Borra lo que tienes ahora y deja solo lo de la copia.</p>
+  <button class="ancho" type="button" data-cerrar>Cancelar</button>
+</dialog>
+
+<div id="mensaje" class="mensaje" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
